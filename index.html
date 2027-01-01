@@ -24,8 +24,6 @@ a{color:inherit}
 .gap{padding-block:clamp(56px,8vw,112px)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;border-radius:14px;background:var(--or);color:#fff;font:600 17px/1 "Schibsted Grotesk",system-ui,sans-serif;text-decoration:none;cursor:pointer}
 img{display:block;max-width:100%;height:auto}
-.cyl{--c:#2143ff;--t:#6c84ff;--e:12px;position:relative;display:block;border-radius:0 0 50% 50%/0 0 var(--e) var(--e);background:linear-gradient(90deg,#0003,#fff2 28%,#0000 55%,#0005),repeating-linear-gradient(0deg,#0000 0 9px,#0004 9px 11px),var(--fill,var(--c))}
-.cyl::before{content:"";position:absolute;inset:calc(var(--e)*-1) 0 auto;height:calc(var(--e)*2);border-radius:50%;background:var(--t);box-shadow:inset 0 0 0 2px #ffffff26}
 .btn:hover{background:#1634dc}.btn.alt{background:var(--soft);color:var(--ink)}
 :focus-visible{outline:3px solid var(--or);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -184,23 +182,28 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bor
 
 <style>
 .months{background:var(--soft)}
-.mo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:44px}
-.mo>div{display:flex;flex-direction:column}
-.col{height:300px;display:flex;align-items:flex-end;justify-content:center;padding-top:26px;border-bottom:2px solid var(--ink)}
-.col i{width:min(64%,210px);--e:20px;--fill:linear-gradient(0deg,#f7b52c var(--r),#2143ff var(--r));margin-bottom:8px}
-.mo dl{align-items:baseline;display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:16px 0;font-size:16px}.mo dl dd{font-size:20px;font-weight:600;text-align:right}
-.mo h3{margin-bottom:8px}
-.warn{margin-top:36px;padding-top:22px;border-top:1.5px solid var(--line);max-width:70ch}
-@media(max-width:760px){.mo{grid-template-columns:1fr;gap:40px}.col{height:220px}}
+.mo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,22px);margin-top:44px}
+.mo>div{display:flex;flex-direction:column;background:var(--bg);border-radius:clamp(20px,2vw,28px);padding:clamp(20px,2.3vw,34px)}
+.mo h3{font-size:clamp(20px,1.7vw,24px)}
+.mo h3+p{margin-top:6px;color:var(--dim)}
+.mo .amt{margin-top:auto;padding-top:28px;color:var(--dim)}
+.mo .amt b{display:block;font-size:clamp(40px,4.4vw,64px);font-weight:600;letter-spacing:-.045em;line-height:1.05;color:light-dark(#2143ff,#9db0ff)}
+.mo dl{margin-top:20px}
+.mo dl div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-top:1.5px solid var(--line)}
+.mo dl div:last-child{padding-bottom:0}
+.mo dt{font-size:16px}.mo dd{font-size:19px;font-weight:600}
+.warn{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px clamp(20px,4vw,64px);margin-top:clamp(28px,3vw,44px);font-size:clamp(17px,1.4vw,20px);line-height:1.45}
+.warn b{font-weight:600}.warn span{max-width:68ch}
+@media(max-width:860px){.mo{grid-template-columns:1fr}.mo .amt{padding-top:18px}.warn{grid-template-columns:1fr}}
 </style>
 <section id="months" class="wrap"><div class="panel months">
   <div class="two"><h2>Risk changes at the start of a month, never during it</h2><p>A winning month raises the amount we risk per position. A losing month leaves it where it was, so that a win can recover ground faster.</p></div>
   <div class="mo">
-    <div><div class="col"><i class="cyl" style="height:83.3%;--r:10%"></i></div><dl><dt>Opening balance</dt><dd>$10,000</dd><dt>Per position</dt><dd>$1,000</dd></dl><h3>The first month opens</h3><p>Each position is capped at 10% of the opening balance.</p></div>
-    <div><div class="col"><i class="cyl" style="height:100%;--r:10%"></i></div><dl><dt>Opening balance</dt><dd>$12,000</dd><dt>Per position</dt><dd>$1,200</dd></dl><h3>After a winning month</h3><p>We rebalance to 10% of the new, higher opening balance.</p></div>
-    <div><div class="col"><i class="cyl" style="height:90%;--r:11.1%"></i></div><dl><dt>Opening balance</dt><dd>$10,800</dd><dt>Per position</dt><dd>$1,200</dd></dl><h3>After a losing month</h3><p>The amount stays at $1,200. It is not cut to $1,080.</p></div>
+    <div><h3>First month</h3><p>We set it at 10% of the opening balance.</p><p class="amt"><b>$1,000</b>per position</p><dl><div><dt>Opening balance</dt><dd>$10,000</dd></div><div><dt>Share per position</dt><dd>10%</dd></div></dl></div>
+    <div><h3>After a winning month</h3><p>We raise it to 10% of the new balance.</p><p class="amt"><b>$1,200</b>per position</p><dl><div><dt>Opening balance</dt><dd>$12,000</dd></div><div><dt>Share per position</dt><dd>10%</dd></div></dl></div>
+    <div><h3>After a losing month</h3><p>We keep it the same. It is not cut.</p><p class="amt"><b>$1,200</b>per position</p><dl><div><dt>Opening balance</dt><dd>$10,800</dd></div><div><dt>Share per position</dt><dd>About 11%</dd></div></dl></div>
   </div>
-  <p class="warn"><b>The trade-off:</b> after a losing month, the same dollar amount is a larger share of a smaller balance. Here it is about 11%, not 10%. Recovery can be quicker, and so can further losses.</p>
+  <p class="warn"><b>The trade-off</b><span>After a losing month, the same dollar amount is a larger share of a smaller balance. Recovery can be quicker, and so can further losses.</span></p>
   <p class="note">Hypothetical balances chosen to show the rule. They are not results.</p>
 </div></section>
 
