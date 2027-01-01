@@ -7,6 +7,8 @@ One-page site for Assement, which trades only the BTCUSD perpetual contract. Pla
 
 ## Before launch
 
-- Fill in the "Draft: to complete before launch" note in the footer
+- Replace the "Draft site" line in the footer with the real details:
+  registered company name and number, licence or exemption, name and regulator of the
+  exchange, fees, withdrawal terms, countries served, contact details, terms and privacy policy
 - Connect the contact form (the `ask` submit handler near the end of `index.html`); it does not send anything yet
 - Remove the `noindex` line in the `<head>` so search engines can list the site
