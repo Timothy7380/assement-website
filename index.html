@@ -60,7 +60,30 @@ nav.open{display:flex}nav a{font-size:20px;font-weight:600;padding-block:15px;bo
 .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .hero .btn.alt{background:light-dark(#fff,#22306b)}.hero .btn.alt:hover{background:light-dark(#f6f8ff,#2c3c80)}
 .art{position:relative;max-width:2000px;margin:-5vw auto 0;font-size:clamp(15px,1.5vw,20px);line-height:1.3}
-.art img{width:100%}@media(min-width:2001px){.art img{-webkit-mask:linear-gradient(90deg,#0000,#000 1% 99%,#0000);mask:linear-gradient(90deg,#0000,#000 1% 99%,#0000)}}
+/* Hero scene: ten separate stacks over one shadow layer. */
+.hero>.in{position:relative;z-index:1}
+.scene{position:relative;aspect-ratio:2000/833;--mx:0;--my:0}
+.scene picture{position:absolute;display:block}.scene img{width:100%;height:auto}
+.sh{inset:0;translate:calc(var(--mx)*6px) 0}.sh img{height:100%!important}
+.s{left:var(--x);top:var(--y);width:var(--w);translate:calc(var(--mx)*6px) calc(var(--my)*2px)}
+.s.gold{translate:calc(var(--mx)*20px) calc(var(--my)*6px)}
+.scene picture{transition:translate .5s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:640px){.scene{aspect-ratio:1000/1060}.s{left:var(--tx);top:var(--ty);width:var(--tw)}}
+@media(min-width:2001px){.sh{-webkit-mask:linear-gradient(90deg,#0000,#000 1% 99%,#0000);mask:linear-gradient(90deg,#0000,#000 1% 99%,#0000)}}
+.wait picture,.wait~p{opacity:0}
+@keyframes land{0%{opacity:0;transform:translateY(-90%)}35%{opacity:1}62%{transform:none}74%{transform:translateY(-5%) scale(.99,1.01)}86%{transform:scale(1.02,.98)}}
+@keyframes hop{0%,13%,100%{transform:none}6%{transform:translateY(-8%)}}
+@keyframes hopgold{0%,17%,100%{transform:none}7%{transform:translateY(-15%)}14%{transform:scale(1.015,.985)}}
+@keyframes fade{from{opacity:0}}
+.go .sh{animation:fade 1.3s .5s backwards}
+.s img{transform-origin:50% 100%}
+.go .s{animation:land .95s calc(.25s + var(--i)*.09s) ease-in backwards}
+.go .s img{animation:hop 7s calc(3s + var(--i)*.16s) ease-in-out infinite}
+.go .gold{animation-delay:1.35s;animation-duration:1.1s}
+.go .gold img{animation:hopgold 7s 4.7s ease-in-out infinite}
+.off .s img{animation-play-state:paused}
+.hero h1 span{display:inline-block;animation:word .75s calc(var(--n)*.07s) cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes word{from{opacity:0;transform:translateY(.7em) rotate(5deg)}}
 .art p{position:absolute;margin:0;top:70%}.hero .acts{position:relative;z-index:1}.art b{display:block}
 .art .l{right:59.5%;text-align:right}.art .r{left:59.5%;text-align:left}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-block:clamp(34px,4vw,56px)}
@@ -72,11 +95,24 @@ nav.open{display:flex}nav a{font-size:20px;font-weight:600;padding-block:15px;bo
 <main id="top">
 <section class="hero">
   <div class="in">
-    <h1>We trade only BTCUSD, with our capital beside yours</h1>
+    <h1><span style="--n:0">We</span> <span style="--n:1">trade</span> <span style="--n:2">only</span> <span style="--n:3">BTCUSD,</span> <span style="--n:4">with</span> <span style="--n:5">our</span> <span style="--n:6">capital</span> <span style="--n:7">beside</span> <span style="--n:8">yours</span></h1>
     <p>You decide what share of your capital we work with. We put at most a tenth of it into any one position.</p>
     <div class="acts"><a class="btn" href="#contact">Talk to us</a><a class="btn alt" href="#risk">Work out your numbers</a></div>
   </div>
-  <div class="art"><picture><source media="(max-width:640px)" srcset="img/tall.webp?v=3" width="1000" height="1060"><img src="img/wide.webp?v=3" width="2400" height="1000" alt="Ten equal stacks of bitcoin: nine dark stacks held back in an arc, one pale stack placed in front"></picture>
+  <div class="art"><div class="scene" id="scene" role="img" aria-label="Ten equal stacks of bitcoin: nine blue stacks held back, one gold stack placed in front">
+      <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.getElementById('scene').className+=' wait'</script>
+      <picture class="sh"><source media="(max-width:640px)" srcset="img/hero-tall-shadow.webp"><img src="img/hero-wide-shadow.webp" alt=""></picture>
+      <picture class="s" style="--i:0;--x:4.850%;--y:25.810%;--w:14.300%;--tx:19.100%;--ty:28.491%;--tw:20.600%"><source media="(max-width:640px)" srcset="img/hero-tall-0.webp" width="206" height="192"><img src="img/hero-wide-0.webp" width="286" height="309" alt=""></picture>
+      <picture class="s" style="--i:1;--x:15.950%;--y:24.970%;--w:13.350%;--tx:39.700%;--ty:28.679%;--tw:20.700%"><source media="(max-width:640px)" srcset="img/hero-tall-1.webp" width="207" height="188"><img src="img/hero-wide-1.webp" width="267" height="289" alt=""></picture>
+      <picture class="s" style="--i:2;--x:25.950%;--y:22.929%;--w:12.250%;--tx:60.300%;--ty:28.491%;--tw:20.900%"><source media="(max-width:640px)" srcset="img/hero-tall-2.webp" width="209" height="180"><img src="img/hero-wide-2.webp" width="245" height="288" alt=""></picture>
+      <picture class="s" style="--i:3;--x:35.150%;--y:22.329%;--w:11.900%;--tx:6.300%;--ty:37.736%;--tw:23.900%"><source media="(max-width:640px)" srcset="img/hero-tall-3.webp" width="239" height="205"><img src="img/hero-wide-3.webp" width="238" height="277" alt=""></picture>
+      <picture class="s" style="--i:4;--x:44.150%;--y:22.089%;--w:11.700%;--tx:27.000%;--ty:36.887%;--tw:23.000%"><source media="(max-width:640px)" srcset="img/hero-tall-4.webp" width="230" height="204"><img src="img/hero-wide-4.webp" width="234" height="279" alt=""></picture>
+      <picture class="s" style="--i:5;--x:52.900%;--y:22.329%;--w:12.000%;--tx:49.500%;--ty:36.981%;--tw:23.800%"><source media="(max-width:640px)" srcset="img/hero-tall-5.webp" width="238" height="208"><img src="img/hero-wide-5.webp" width="240" height="277" alt=""></picture>
+      <picture class="s" style="--i:6;--x:61.800%;--y:23.529%;--w:12.150%;--tx:70.100%;--ty:36.698%;--tw:23.900%"><source media="(max-width:640px)" srcset="img/hero-tall-6.webp" width="239" height="219"><img src="img/hero-wide-6.webp" width="243" height="279" alt=""></picture>
+      <picture class="s" style="--i:7;--x:70.850%;--y:24.490%;--w:13.500%;--tx:7.000%;--ty:48.396%;--tw:27.000%"><source media="(max-width:640px)" srcset="img/hero-tall-7.webp" width="270" height="245"><img src="img/hero-wide-7.webp" width="270" height="284" alt=""></picture>
+      <picture class="s" style="--i:8;--x:80.700%;--y:25.930%;--w:14.650%;--tx:65.800%;--ty:47.170%;--tw:27.600%"><source media="(max-width:640px)" srcset="img/hero-tall-8.webp" width="276" height="250"><img src="img/hero-wide-8.webp" width="293" height="300" alt=""></picture>
+      <picture class="s gold" style="--i:9;--x:42.150%;--y:38.776%;--w:15.650%;--tx:36.300%;--ty:52.642%;--tw:27.600%"><source media="(max-width:640px)" srcset="img/hero-tall-9.webp" width="276" height="265"><img src="img/hero-wide-9.webp" width="313" height="396" alt=""></picture>
+    </div>
     <p class="l"><b>Nine parts</b>held back</p><p class="r"><b>One part</b>in the position</p></div>
 </section>
 <dl class="in facts">
@@ -295,12 +331,10 @@ footer :focus-visible{outline-color:var(--gold)}
 @media(min-width:2200px){body{zoom:1.3}}@media(min-width:3000px){body{zoom:1.7}}
 /* Motion. Everything is visible without it, and it is off for people who ask for reduced motion. */
 @keyframes rise{from{opacity:0;transform:translateY(34px)}}
-@keyframes settle{from{opacity:0;transform:translateY(70px) scale(.96)}}
 @keyframes float{50%{transform:translateY(-10px)}}
-.hero h1,.hero .in>p,.hero .acts{animation:rise .8s cubic-bezier(.2,.8,.2,1) backwards}
-.hero .in>p{animation-delay:.12s}.hero .acts{animation-delay:.22s}
-.art picture{display:block;animation:settle 1.1s .25s cubic-bezier(.2,.8,.2,1) backwards}
-.art p{animation:rise .7s .9s cubic-bezier(.2,.8,.2,1) backwards}
+.hero .in>p,.hero .acts{animation:rise .8s cubic-bezier(.2,.8,.2,1) backwards}
+.hero .in>p{animation-delay:.5s}.hero .acts{animation-delay:.62s}
+.go~p{animation:rise .7s 2.1s cubic-bezier(.2,.8,.2,1) backwards}
 .stacks img{animation:float 6s ease-in-out infinite}
 .btn,.quick button,.pick button,.asks button{transition:background-color .2s,border-color .2s,color .2s,transform .2s}
 .btn:active,.quick button:active,.pick button:active,.asks button:active{transform:scale(.97)}
@@ -375,6 +409,16 @@ const ease='cubic-bezier(.2,.8,.2,1)',seen=new IntersectionObserver(es=>{let n=0
   if(e.boundingClientRect.top>0)e.target.animate([{opacity:0,transform:'translateY(40px)'},{opacity:1,transform:'none'}],{duration:750,delay:n++*90,easing:ease,fill:'backwards'})}});
 if(!still)document.querySelectorAll('.facts>div,#approach>.in>*,.pos h2,.pos h2+p,.pick,#price,.sides>div,#risk .two>*,.calc>*,.months .two>*,.mo>div,.warn,.lose>div,.lose dl>div,.talk .two>*,footer .top2>*,footer .risk').forEach(e=>seen.observe(e));
 const stuck=()=>document.querySelector('header').classList.toggle('stuck',scrollY>10);addEventListener('scroll',stuck,{passive:true});stuck();
+
+// Hero: drop the stacks in once their pictures are ready, then follow the mouse.
+const scene=$('scene');
+if(!still){let done;const go=()=>{if(done)return;done=1;scene.classList.remove('wait');scene.classList.add('go')};
+  Promise.all([...scene.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))).then(go);setTimeout(go,2500);
+  new IntersectionObserver(([e])=>scene.classList.toggle('off',!e.isIntersecting)).observe(scene);
+  const hero=document.querySelector('.hero');
+  if(matchMedia('(hover:hover)').matches){hero.addEventListener('pointermove',e=>{scene.style.setProperty('--mx',(e.clientX/innerWidth*2-1).toFixed(3));scene.style.setProperty('--my',(e.clientY/innerHeight*2-1).toFixed(3))});
+    hero.addEventListener('pointerleave',()=>{scene.style.setProperty('--mx',0);scene.style.setProperty('--my',0)})}
+  scene.addEventListener('click',e=>{const s=e.target.closest('.s');if(s)s.animate([{transform:'none'},{transform:'translateY(-22%)',easing:'ease-in'},{transform:'scale(1.03,.97)'},{transform:'none'}],{duration:620,easing:'ease-out'})})}
 
 // Connect this handler to the client's email or CRM when the site is hosted.
 $('ask').addEventListener('submit',e=>{e.preventDefault();const bad=[['nm','Please add your name.'],['em','Please enter a valid email address.'],['ok','Please tick the box to confirm you understand the risk.']].find(([i])=>!$(i).checkValidity());

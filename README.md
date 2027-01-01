@@ -3,7 +3,7 @@
 One-page site for Assement, which trades only the BTCUSD perpetual contract. Plain HTML, CSS and JavaScript with no build step: open `index.html` to view it.
 
 - `index.html`: the whole page
-- `img/`: 3D coin artwork (`tall.webp` is the phone version of the main picture)
+- `img/`: 3D coin artwork (the main picture is made of layers, with `hero-tall-*` for phones)
 
 ## Before launch
 
