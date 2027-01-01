@@ -227,24 +227,32 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bor
 </div></section>
 
 <style>
-.talk{background:var(--or);color:#fff;overflow:hidden}#contact{padding-top:clamp(8px,1.6vw,20px)}.talk .two>div{display:flex;flex-direction:column;align-self:stretch}.talk img{margin:auto -6% -14% -12%;max-width:118%;width:118%}@media(max-width:760px){.talk img{margin:-14% auto -10%;width:96%}}
-.talk .two{align-items:start}
+.talk{background:var(--or);color:#fff;overflow:hidden}#contact{padding-top:clamp(8px,1.6vw,20px)}.talk .two{align-items:stretch}.talk .two>div{display:flex;flex-direction:column}
+.asks{margin-top:auto;padding-top:clamp(28px,4vw,56px)}.talk .asks p{margin:0 0 14px;font-size:17px;font-weight:600;max-width:none}
+.asks div{display:flex;flex-wrap:wrap;gap:10px}
+.asks button{min-height:48px;padding:10px 18px;border:1.5px solid #ffffff59;border-radius:14px;background:#ffffff14;color:#fff;font:500 16px/1.3 "Schibsted Grotesk",system-ui,sans-serif;text-align:left;cursor:pointer}
+.asks button:hover{background:#ffffff2e}.asks button[aria-pressed=true]{background:#fff;border-color:#fff;color:#0a1233}
+.talk .asks :focus-visible{outline-color:var(--gold)}
+.talk label[for=qs]{display:flex;flex-direction:column}.talk label[for=qs]>span{display:block}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:1100px){.pair{grid-template-columns:1fr}}@media(max-width:760px){.asks{padding-top:26px}}
+
 .talk .two>div p{margin-top:20px;font-size:19px;max-width:36ch}
-.talk form{color-scheme:light;color:var(--deep);background:var(--cream);border-radius:26px;padding:clamp(20px,3vw,36px);display:grid;gap:18px}
+.talk form{align-content:stretch;grid-template-rows:auto minmax(190px,1fr) auto auto;color-scheme:light;color:var(--deep);background:var(--cream);border-radius:26px;padding:clamp(20px,3vw,36px);display:grid;gap:18px}
 .talk label{font-weight:600;display:block}
 .talk .t{display:block;width:100%;margin-top:7px;height:52px;border:1.5px solid #aab6dc;border-radius:12px;background:#fff;color:var(--deep);color-scheme:light;font:16px "Schibsted Grotesk",system-ui,sans-serif;padding:0 14px}
-.talk textarea.t{height:110px;padding-block:12px;resize:vertical}
+.talk textarea.t{flex:1;min-height:150px;height:auto;padding-block:12px;resize:vertical}
 .talk .ck{display:flex;gap:12px;font-weight:500;font-size:16px;line-height:1.4}.ck input{width:24px;height:24px;flex:none;margin:0;accent-color:#2143ff}
 .talk .btn{background:#0a1233;color:var(--cream)}.talk .btn:hover{background:#1f2b66}
 .talk :focus-visible{outline-color:#0a1233}
 #msg:empty{display:none}#msg{font-weight:600}
 </style>
 <section id="contact" class="wrap"><div class="panel talk"><div class="two">
-  <div><h2>Start with a conversation</h2><p>Tell us roughly what you have in mind. Ask us anything about how we trade before you commit money.</p><img src="img/lean.webp" width="1000" height="905" alt="" loading="lazy"></div>
+  <div><h2>Start with a conversation</h2><p>Tell us roughly what you have in mind. Ask us anything about how we trade before you commit money.</p><div class="asks" id="asks"><p>Tap a question to add it to your message</p><div><button type="button">Which exchange holds the assets?</button><button type="button">Are you licensed?</button><button type="button">What are your fees?</button><button type="button">How do withdrawals work?</button><button type="button">Can I see your track record?</button></div></div></div>
   <form id="ask" novalidate>
-    <label for="nm">Name<input class="t" id="nm" autocomplete="name" required></label>
-    <label for="em">Email<input class="t" id="em" type="email" autocomplete="email" required></label>
-    <label for="qs">Your question <span style="font-weight:400">(optional)</span><textarea class="t" id="qs"></textarea></label>
+    <div class="pair"><label for="nm">Name<input class="t" id="nm" autocomplete="name" required></label>
+    <label for="em">Email<input class="t" id="em" type="email" autocomplete="email" required></label></div>
+    <label for="qs"><span>Your question <span style="font-weight:400">(optional)</span></span><textarea class="t" id="qs"></textarea></label>
     <label class="ck" for="ok"><input id="ok" type="checkbox" required>I understand that I could lose the full share I choose.</label>
     <button class="btn">Send enquiry</button>
     <p id="msg" role="status"></p>
@@ -312,6 +320,11 @@ const set=(id,v)=>{$(id).value=v;$(id).dispatchEvent(new Event('input',{bubbles:
 $('quick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set('cap',(+b.dataset.v).toLocaleString('en-US'))});
 $('cap').addEventListener('change',()=>{$('cap').value=cap().toLocaleString('en-US')});
 calc();
+
+const asks=[...$('asks').querySelectorAll('button')],mark=()=>asks.forEach(b=>b.setAttribute('aria-pressed',$('qs').value.includes(b.textContent)));
+$('asks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=$('qs'),t=b.textContent;
+  q.value=q.value.includes(t)?q.value.replace(t,'').replace(/\n{2,}/g,'\n').trim():(q.value.trim()+'\n'+t).trim();q.dispatchEvent(new Event('input',{bubbles:true}))});
+$('qs').addEventListener('input',mark);mark();
 
 // Connect this handler to the client's email or CRM when the site is hosted.
 $('ask').addEventListener('submit',e=>{e.preventDefault();const bad=[['nm','Please add your name.'],['em','Please enter a valid email address.'],['ok','Please tick the box to confirm you understand the risk.']].find(([i])=>!$(i).checkValidity());
